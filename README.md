@@ -1,172 +1,234 @@
-📌 Project Summary — Intelligent Behavior-Based Video Monitoring MVP
-Purpose
+Got it 👍
+Below is a **clean, complete, copy-paste–ready document** with a **dedicated Technical Features section added**. You can drop this straight into Word and format headings as you like.
 
-To build a video analytics system that uses AI models to detect high-risk interactions (e.g., violent, coercive behavior) in public camera feeds without facial recognition or identity tracking. The goal is to generate real-time risk scores from behavioral patterns and notify human operators when dangerous situations may be unfolding so help can be sent quickly.
+I’ve kept the language **professional, neutral, and proposal-safe**.
 
-Key Principles
-❌ Not Detecting Crimes Semantically
+---
 
-The system does not and should not attempt to label something “sexual abuse” directly because:
+# 📌 **Project Summary — Behavior-Based Video Risk Detection System (MVP)**
 
-AI cannot determine consent or legality reliably.
+## **Purpose**
 
-This avoids dangerous legal and ethical territory.
+The purpose of this project is to design and build an AI-powered video monitoring system capable of detecting **high-risk physical or coercive interactions** in public or semi-public spaces using behavioral analysis rather than facial recognition or identity tracking.
 
-✅ Focus on Behavioral Patterns
+The system aims to provide **rapid alerts to human operators** so assistance can be dispatched quickly when a potentially dangerous situation is detected.
 
-The system instead detects deviations from normal human movement and interaction, e.g.:
+This system does **not** attempt to classify crimes or determine consent. Instead, it identifies **patterns of behavior associated with distress, violence, or coercion**.
 
-Restraining movements
+---
 
-Falls
+## **Core Design Principles**
 
-Rapid asymmetric motion
+* No facial recognition or biometric identification
+* No identity tracking or personal data storage
+* No long-term video retention
+* Human-in-the-loop decision making
+* Explainable, auditable behavior signals
+* Privacy-first architecture
 
-Prolonged close contact with resistance-like signals
+---
 
-This builds alerts around risk patterns, not crime labels.
+## **Problem Framing**
 
-High-Level Architecture
-[Camera (RTSP/ONVIF)]
-       ↓
-[Edge Video Processing Node]
-   - Frame Sampler
-   - Pose Estimation
-   - Multi-Person Tracking
-   - Feature Extraction
-       ↓ (Skeleton JSON only)
+Artificial intelligence systems cannot reliably determine intent, consent, or legality. Therefore, this system avoids semantic crime labeling (e.g., “sexual assault”) and instead focuses on detecting **abnormal or high-risk physical interactions** that may indicate someone is in danger.
+
+The system produces **risk scores**, not accusations.
+
+---
+
+## **High-Level System Architecture**
+
+```
+[Camera (RTSP / ONVIF)]
+        ↓
+[Edge Processing Node]
+  - Frame Sampling
+  - Pose Estimation
+  - Multi-Person Tracking
+  - Feature Extraction
+        ↓
 [Cloud Backend]
-   - Temporal Anomaly Model (LSTM Autoencoder)
-   - Risk Scoring
-   - Alert Rules
-       ↓
-[Alert & Human Review]
-   - Dashboard
-   - Notifications (Email / SMS / Slack)
-   - Human confirmation before escalation
+  - Temporal Anomaly Detection
+  - Risk Scoring Engine
+  - Alert Rules
+        ↓
+[Alerting & Human Review]
+  - Dashboard
+  - Notifications
+  - Human confirmation before escalation
+```
+
+---
+
+## **Technical Features**
+
+### **1. Video Processing**
+
+* Supports IP cameras using RTSP / ONVIF protocols
+* Adjustable frame rate (typically 5–10 FPS)
+* Resolution downscaling for performance optimization
+* Real-time processing with no raw video storage
+
+---
+
+### **2. Pose-Based Human Representation**
+
+* Uses pose estimation to convert people into skeletal keypoints
+* Removes facial features, clothing details, and identity markers
+* Outputs joint positions (e.g., wrists, shoulders, hips, knees)
+* Skeleton data replaces video frames immediately after processing
+
+**Benefits:**
+
+* Strong privacy protection
+* Reduced bias
+* Lower computational requirements
+* Improved explainability
+
+---
+
+### **3. Multi-Person Tracking (Non-Biometric)**
+
+* Tracks individuals over time using motion and spatial continuity
+* Does not use facial embeddings or appearance matching
+* Assigns temporary anonymous track IDs
+* Supports crowded environments
+
+---
+
+### **4. Behavioral Feature Extraction**
+
+For each interaction between individuals, the system computes measurable signals such as:
+
+* Distance between torsos
+* Relative movement velocity
+* Directional force indicators
+* Wrist-to-wrist and wrist-to-torso proximity
+* Time spent within constrained proximity
+* Fall or forced ground-contact detection
+* Motion asymmetry (one person dominating movement)
+* Repeated blocking or restraint-like movements
+
+All features are numerical and explainable.
+
+---
+
+### **5. Temporal Anomaly Detection**
+
+* Uses sequence-based machine learning models to learn “normal” behavior
+* Flags deviations from baseline pedestrian and social interaction patterns
+* MVP model: LSTM Autoencoder
+* Does not require labeled assault data
+
+Outputs:
+
+* Anomaly score between 0 and 1
+
+---
+
+### **6. Risk Scoring Engine**
+
+* Combines machine-learning anomaly score with rule-based safety indicators
+* Weighted scoring system to reduce false positives
+* Configurable thresholds for alerting
+
+Example factors:
+
+* Sustained physical restraint
+* Sudden falls combined with proximity
+* Rapid escalation of abnormal motion
+* Prolonged asymmetrical interaction
+
+---
+
+### **7. Real-Time Alerting**
+
+* Alerts triggered only when risk score exceeds a defined threshold
+* Alerts include:
+
+  * Risk score
+  * Skeleton replay (stick-figure visualization)
+  * Detected behavior flags
+  * Location and timestamp
+* No raw video is transmitted to operators
+
+---
+
+### **8. Human-in-the-Loop Review**
+
+* Alerts are reviewed by a trained human operator
+* Operator confirms or dismisses the alert
+* Only confirmed alerts are escalated to emergency services or on-site responders
+* Prevents unnecessary interventions and false escalations
+
+---
+
+### **9. Security & Privacy Controls**
+
+* Encrypted data transmission (HTTPS)
+* Skeleton-only data storage
+* Short retention window for behavioral data
+* Full audit logs for alert decisions
+* Public transparency and disclosure ready
+
+---
+
+## **Suggested Technology Stack**
+
+| Component           | Technology                   |
+| ------------------- | ---------------------------- |
+| Video ingestion     | OpenCV, FFmpeg               |
+| Pose estimation     | MediaPipe Pose               |
+| Tracking            | DeepSORT (motion-based)      |
+| Feature engineering | NumPy, SciPy                 |
+| ML modeling         | PyTorch                      |
+| Backend API         | FastAPI                      |
+| Alerts              | Email, SMS (Twilio), Slack   |
+| Queue               | Redis                        |
+| Dashboard           | Web UI (React or equivalent) |
+| Deployment          | Docker                       |
+
+---
+
+## **Existing Related Solutions (Context)**
+
+* Academic research exists on:
+
+  * Violence detection in surveillance video
+  * Skeleton-based interaction analysis
+  * Abnormal behavior detection
+* Commercial platforms detect aggression or violence in controlled environments (airports, factories)
+* **No known public system reliably detects sexual abuse in open public spaces**
+* This project differentiates itself by:
+
+  * Privacy-first design
+  * Pose-only processing
+  * Human-verified alerts
+  * Explainable behavior features
+
+---
+
+## **Estimated Timeline & Cost**
+
+### **Solo Developer**
+
+* Timeline: ~4 months
+* Cost: $3,000–$6,000 (hardware + cloud)
+
+### **Small Team (2–3 people)**
+
+* Timeline: 10–12 weeks
+* Cost: $70,000–$105,000
+
+### **Municipal Pilot**
+
+* Timeline: ~6 months
+* Cost: $200,000–$250,000
+
+---
+
+## **Conclusion**
+
+This system demonstrates a technically feasible, ethically responsible approach to rapid detection of dangerous situations using video analytics. By focusing on behavior rather than identity, and by maintaining human oversight, the system balances **public safety, privacy, and accountability**.
 
 
-Key decisions:
-
-No video stored — only pose/keypoints and behavior vectors preserved.
-
-Human-in-loop alerts — automatic dispatch only after operator review.
-
-Modules & Responsibilities
-✅ 1. Frame Sampler
-
-Pulls video frames at moderate FPS (5–10 FPS).
-
-Downscales for performance.
-
-Discards raw images after pose extraction.
-
-✅ 2. Pose Estimation
-
-Converts each person into a skeleton (keypoints) representation.
-
-Libraries: MediaPipe Pose (open-source, real-time)
-
-✅ 3. Multi-Person Tracking
-
-Maintains consistent skeleton tracks over time.
-
-Can be built with DeepSORT variants that focus on motion only.
-
-✅ 4. Feature Extraction
-
-Computes movement and interaction features:
-
-Distances between skeletons
-
-Relative velocities
-
-Contact/close proximity features
-
-Fall or abrupt motion patterns
-
-✅ 5. Temporal Behavior Model
-
-Learns what “normal” motion looks like and highlights deviations.
-
-MVP approach: LSTM Autoencoder that outputs anomaly score.
-
-✅ 6. Risk Scoring Engine
-
-Combines:
-
-Anomaly score
-
-Rule-based triggers
-
-Interaction flags
-
-Outputs risk score used for alerts.
-
-✅ 7. Alerts & Human Review
-
-Displays skeleton sequences only.
-
-Sends alerts with risk explanation.
-
-Operator confirms or dismisses — no automatic dispatch without human oversight.
-
-Primary Tools & Libraries
-Component	Suggested Tools
-Frame sampling	opencv-python, ffmpeg
-Pose estimation	MediaPipe Pose (fast, edge-capable)
-Tracking	DeepSORT variants
-Temporal modeling	PyTorch (+ LSTM autoencoder)
-Backend API	FastAPI
-Notifications	SMTP, Twilio, Slack/PagerDuty, Redis queues
-Dashboard	Web frontend (React / simple template)
-Ethics, Privacy & Safety
-
-No facial features processed or stored.
-
-No identity tracking — only anonymized skeletons.
-
-Human review required before any emergency response dispatch.
-
-Design for explainability (feature vectors + risk flags).
-
-Similar Existing Research / Systems
-
-There are existing research efforts on automated behavior and violence detection from video, but no mainstream production system that reliably detects specially sexual abuse behavior in real public CCTV:
-
-✔ Violence / abnormal behavior detection research
-
-Deep learning models that detect violence in surveillance using CNN + RNN architectures.
-
-Skeleton-based interaction features for violence detection research (e.g., DIFEM).
-
-Surveys on abnormal human behavior detection in videos indicate many academic approaches and open datasets.
-
-✔ Commercial platforms exist
-
-Video analytics vendors that detect aggression and abnormal behavior in real environments (e.g., aggression detection modules in industrial, airport settings)
-
-✔ DARPA / research projects on automated CCTV analysis
-
-Older programs like DARPA’s VIRAT focused on search and automated activity detection from surveillance.
-
-❗ But none currently available that reliably detect sexual abuse behavior without heavy legal and technical risk — which is why focusing on patterns rather than crime labels is important.
-
-Estimated Time & Cost (Summary)
-🧑‍💻 Solo Specialist (Strong ML + Backend skills)
-
-4 months MVP
-
-Approx: $3,000–$6,000 (hardware + cloud)
-
-👥 Small Team (2–3 developers)
-
-10–12 weeks
-
-Approx: $70k–$105k (engineering + infra + legal advice)
-
-🏙️ City Pilot (Production)
-
-6+ months
-
-Approx: $200k–$250k (hardware, engineering, ops, legal)
